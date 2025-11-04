@@ -1,0 +1,27 @@
+# Environment Configuration Example
+
+## Required Environment Variables
+
+# WebSocket Server Port
+export WS_PORT=8080
+
+# Logging Level (debug, info, warn, error)
+export LOGLEVEL=info
+
+# Node Environment (development, production)
+export NODE_ENV=production
+
+## Running the Application
+
+# Development mode with debug logging:
+LOGLEVEL=debug node app.js
+
+# Production mode:
+NODE_ENV=production LOGLEVEL=info node app.js
+
+# Custom port:
+WS_PORT=3000 node app.js
+
+# Using npm scripts:
+npm start           # Run with default settings
+npm run dev         # Run in development mode with debug logging

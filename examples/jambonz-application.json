@@ -1,0 +1,12 @@
+{
+  "name": "savg Redirect Service",
+  "description": "SIP REFER call transfer application with fallback support",
+  "call_hook": {
+    "url": "wss://your-server.com/sip-refer?refer-to=+12125551234",
+    "method": "websocket"
+  },
+  "speech_synthesis_vendor": "google",
+  "speech_synthesis_language": "en-US",
+  "speech_recognizer_vendor": "google",
+  "speech_recognizer_language": "en-US"
+}

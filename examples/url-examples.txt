@@ -1,0 +1,48 @@
+# Redirect URL Examples
+
+## Basic Transfer
+Transfer to a phone number:
+wss://your-server.com/sip-refer?refer-to=+12125551234
+
+## Transfer with Fallback
+Primary and fallback destinations:
+wss://your-server.com/sip-refer?refer-to=+12125551234&failed-refer-to=+18005551234
+
+## SIP URI Transfer
+Transfer to a SIP endpoint:
+wss://your-server.com/sip-refer?refer-to=sip:support@example.com
+
+## SIP URI with Angle Brackets and Parameters
+Transfer to a SIP URI with embedded query parameters:
+wss://your-server.com/sip-refer?refer-to=<sip:51971@produsm.kore.com:5061?X-Ci-oguid=a6ace15c01f0b4d1868d0008252012a0&X-Ci-vdnis=20617>
+
+## SIP URI with Fallback
+Primary and fallback SIP URIs with parameters:
+wss://your-server.com/sip-refer?refer-to=<sip:51971@produsm.kore.com:5061?X-Ci-oguid=a6ace15c01f0b4d1868d0008252012a0&X-Ci-vdnis=20617>&failed-refer-to=<sip:51971@produsm.kore.com:5061?X-Ci-oguid=a6ace15c01f0b4d1868d0008252012a0&X-Ci-vdnis=20617>&X-Department=Sales
+
+## With Custom Headers
+Include department and priority:
+wss://your-server.com/sip-refer?refer-to=+12125551234&X-Department=Sales&X-Priority=High
+
+## Complex Example
+All parameters combined:
+wss://your-server.com/sip-refer?refer-to=sip:sales@company.com&failed-refer-to=+18005551234&X-Department=Sales&X-Customer-Type=Premium&X-Account-ID=12345
+
+## With Custom Failure Messages
+Transfer with primary failure message:
+wss://your-server.com/sip-refer?refer-to=+12125551234&primary-fail-message=We%20are%20unable%20to%20reach%20that%20department.%20Transferring%20to%20customer%20service.
+
+Transfer with both failure messages:
+wss://your-server.com/sip-refer?refer-to=+12125551234&failed-refer-to=+18005551234&primary-fail-message=Primary%20line%20is%20busy.%20Trying%20alternative%20number.&fallback-fail-message=All%20agents%20are%20currently%20busy.%20Please%20call%20back%20later.
+
+## Complex Example with Messages
+All parameters including custom messages:
+wss://your-server.com/sip-refer?refer-to=sip:sales@company.com&failed-refer-to=+18005551234&primary-fail-message=Sales%20department%20unavailable.%20Redirecting%20to%20support.&fallback-fail-message=We%20apologize%20for%20the%20inconvenience.%20Please%20try%20again%20later.&X-Department=Sales&X-Priority=High
+
+## URL Encoding Notes
+- Phone numbers with + should be URL encoded as %2B (or may appear as space)
+- SIP URIs with < > brackets will be automatically URL encoded/decoded
+- Spaces in header values should be encoded as %20
+- The application uses URLSearchParams which handles decoding automatically
+- Example phone: wss://your-server.com/sip-refer?refer-to=%2B12125551234&X-Department=Customer%20Service
+- Example SIP URI (URL encoded): wss://your-server.com/sip-refer?refer-to=%3Csip%3A51971%40produsm.kore.com%3A5061%3FX-Ci-oguid%3Da6ace15c01f0b4d1868d0008252012a0%26X-Ci-vdnis%3D20617%3E

@@ -1,11 +1,11 @@
-# Cigna Redirect - Jambonz WebSocket Applications
+# savg Redirect - Jambonz WebSocket Applications
 
-This repository contains WebSocket-based applications for the Jambonz platform, including the Cigna Redirect SIP REFER application.
+This repository contains WebSocket-based applications for the Jambonz platform, including the savg Redirect SIP REFER application.
 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Cigna Redirect Application](#cigna-redirect-application)
+- [savg Redirect Application](#savg-redirect-application)
 - [Installation](#installation)
 - [Configuration](#configuration)
 - [Usage](#usage)
@@ -15,7 +15,7 @@ This repository contains WebSocket-based applications for the Jambonz platform, 
 
 ## Overview
 
-This project implements WebSocket applications for the Jambonz open-source CPaaS platform. The main application is the Cigna Redirect service, which enables intelligent call transfers using the SIP REFER method.
+This project implements WebSocket applications for the Jambonz open-source CPaaS platform. The main application is the savg Redirect service, which enables intelligent call transfers using the SIP REFER method.
 
 ### Key Features
 
@@ -32,9 +32,9 @@ The application uses the Jambonz WebSocket API with the following components:
 - `WsRouter`: URL-based routing
 - `handleProtocols`: WebSocket subprotocol handling
 
-## Cigna Redirect Application
+## savg Redirect Application
 
-The Cigna Redirect application (`/sip-refer` route) captures transfer parameters from WebSocket URLs and executes blind transfers with fallback capabilities.
+The savg Redirect application (`/sip-refer` route) captures transfer parameters from WebSocket URLs and executes blind transfers with fallback capabilities.
 
 ### How It Works
 
@@ -89,8 +89,8 @@ wss://your-app.com/sip-refer?refer-to=+12125551234&failed-refer-to=+19145555678&
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/your-org/cigna-redirect.git
-cd cigna-redirect
+git clone https://github.com/your-org/savg-redirect.git
+cd savg-redirect
 ```
 
 2. Install dependencies:
@@ -244,12 +244,12 @@ const validation = validateTransferParams({
 ### Project Structure
 
 ```
-cigna-redirect/
+savg-redirect/
 ├── app.js                      # Main application entry
 ├── lib/
 │   ├── routes/
 │   │   ├── index.js           # Route loader
-│   │   ├── sip-refer.js       # Cigna Redirect handler
+│   │   ├── sip-refer.js       # savg Redirect handler
 │   │   └── ...                # Other routes
 │   └── utils/
 │       └── wss-url-builder.js # URL building utilities
@@ -314,8 +314,8 @@ CMD ["node", "app.js"]
 
 Build and run:
 ```bash
-docker build -t cigna-redirect .
-docker run -p 8080:8080 -e LOGLEVEL=info cigna-redirect
+docker build -t savg-redirect .
+docker run -p 8080:8080 -e LOGLEVEL=info savg-redirect
 ```
 
 ### Production Considerations
